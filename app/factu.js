@@ -35,6 +35,10 @@ const relTxt = p => { const r=rels(p); return r.length ? `${r.length} relance${r
 const NIV = { 1:"Rappel amiable", 2:"Relance ferme", 3:"Dernier rappel avant mise en demeure" };
 const off = () => `<div class="bar"><h1>Facturation</h1></div><div class="pan"><b>La facturation n'est pas encore activée sur cette base.</b><span class="muted">${esc(F.err||"La mise à jour de la base de données n'a pas encore été appliquée.")}</span></div>`;
 
+/* ---------- impression : attendre que le logo et les images soient prêts avant d'ouvrir l'impression ---------- */
+function imprimer(){ const z=$("#printzone"); const imgs=z?[...z.querySelectorAll("img")]:[];
+  const prets=Promise.all(imgs.map(i=>i.decode?i.decode().catch(()=>{}):Promise.resolve()));
+  Promise.race([prets,new Promise(ok=>setTimeout(ok,3000))]).then(()=>window.print()); }
 /* ---------- chargement ---------- */
 async function load(){
   const eid=EID();
@@ -683,7 +687,7 @@ document.addEventListener("click", async e=>{
     toast(`Finalisée sous le numéro ${data}`); await T.loadData(); openPiece(id); }
   else if(a==="del"){ if(!el.dataset.ok){ el.dataset.ok="1"; el.textContent="Confirmer la suppression"; return; }
     const {error}=await sb.from("pieces").delete().eq("id",F.draft.id); if(error){ toast(fErr(error)); return; } closeModal(); toast("Brouillon supprimé"); reload(); }
-  else if(a==="print"){ const p=cur(); if(!p) return; let z=$("#printzone"); if(!z){ z=document.createElement("div"); z.id="printzone"; document.body.appendChild(z); } z.innerHTML=paper(p); window.print(); }
+  else if(a==="print"){ const p=cur(); if(!p) return; let z=$("#printzone"); if(!z){ z=document.createElement("div"); z.id="printzone"; document.body.appendChild(z); } z.innerHTML=paper(p); imprimer(); }
   else if(a==="paid"||a==="unpaid"){ const p=cur(); const patch = a==="paid" ? {statut:"payee",paye_le:$("#fPaye").value||todayIso()} : {statut:"finalisee",paye_le:null};
     const {error}=await sb.from("pieces").update(patch).eq("id",p.id); if(error){ toast(fErr(error)); return; } toast(a==="paid"?"Facture marquée comme payée":"Paiement annulé"); await reload(); openPiece(p.id); }
   else if(a==="dstat"){ const p=cur(); const {error}=await sb.from("pieces").update({statut:d.v}).eq("id",p.id); if(error){ toast(fErr(error)); return; } await reload(); openPiece(p.id); }
@@ -697,7 +701,7 @@ document.addEventListener("click", async e=>{
   else if(a==="stconfier"){ const c=S.courses.find(x=>x.id===d.id); const v=$("#stPick").value; if(!c) return; if(!v){ toast("Choisissez un sous-traitant dans la liste."); return; } el.disabled=true; closeModal(); if(await confier(c,v)) openOrdre(c.id); }
   else if(a==="streprendre"){ if(!el.dataset.ok){ el.dataset.ok="1"; el.textContent="Confirmer : reprendre la course"; return; } const c0=S.courses.find(x=>x.id===d.id); const old=c0&&c0.sousTraitantId; const patch={sous_traitant_id:null,ordre_envoye_le:null,statut:"a_planifier"}; if(old && Array.isArray(c0.couts)) patch.couts=c0.couts.filter(l=>l.st!==old); const {error}=await sb.from("courses").update(patch).eq("id",d.id); if(error){ toast(fErr(error)); return; } closeModal(); toast("Course reprise : elle est de nouveau à planifier"); T.loadData(); }
   else if(a==="ordre"){ closeModal(); openOrdre(d.id); }
-  else if(a==="oprint"){ const c=S.courses.find(x=>x.id===F.ordre.id); const st=clientById(c.sousTraitantId); let z=$("#printzone"); if(!z){ z=document.createElement("div"); z.id="printzone"; document.body.appendChild(z); } z.innerHTML=ordrePaper(c,st,$("#oPrix").value.trim()); window.print(); }
+  else if(a==="oprint"){ const c=S.courses.find(x=>x.id===F.ordre.id); const st=clientById(c.sousTraitantId); let z=$("#printzone"); if(!z){ z=document.createElement("div"); z.id="printzone"; document.body.appendChild(z); } z.innerHTML=ordrePaper(c,st,$("#oPrix").value.trim()); imprimer(); }
   else if(a==="ocopy"){ const t=$("#oObj").value+"\n\n"+$("#oTxt").value; try{ await navigator.clipboard.writeText(t); toast("Message copié"); }catch(err){ $("#oTxt").select(); toast("Copie impossible ici : le message est sélectionné, faites Ctrl+C."); } }
   else if(a==="omail"){ const to=$("#oMail").value.trim(); if(!to){ toast("Indiquez l'e-mail du sous-traitant."); $("#oMail").focus(); return; } location.href="mailto:"+encodeURIComponent(to)+"?subject="+encodeURIComponent($("#oObj").value)+"&body="+encodeURIComponent($("#oTxt").value); }
   else if(a==="owa"){ window.open("https://wa.me/"+d.tel+"?text="+encodeURIComponent($("#oObj").value+"\n\n"+$("#oTxt").value),"_blank","noopener"); }
@@ -727,7 +731,7 @@ document.addEventListener("click", async e=>{
   else if(a==="actnav"){ if(d.v==="0") A.ref=todayIso(); else actDecale(Number(d.v)); render(); }
   else if(a==="actpick"){ A.cond=d.id; render(); window.scrollTo(0,0); }
   else if(a==="actprint"){ let z=$("#printzone"); if(!z){ z=document.createElement("div"); z.id="printzone"; document.body.appendChild(z); } const k=S.conducteurs.find(c=>c.id===A.cond);
-    z.innerHTML=`<div class="paper"><h3>Activité — ${esc(k?k.nom:"tous les chauffeurs")}</h3><div>${esc(actPeriode().txt)} · ${esc(S.entreprise?.nom||"")}</div>${$("#actBody").innerHTML}</div>`; window.print(); }
+    z.innerHTML=`<div class="paper"><h3>Activité — ${esc(k?k.nom:"tous les chauffeurs")}</h3><div>${esc(actPeriode().txt)} · ${esc(S.entreprise?.nom||"")}</div>${$("#actBody").innerHTML}</div>`; imprimer(); }
   else if(a==="rcopy"){ const t=$("#rObj").value+"\n\n"+$("#rTxt").value; try{ await navigator.clipboard.writeText(t); toast("Message copié"); }catch(err){ $("#rTxt").select(); toast("Copie impossible ici : le message est sélectionné, faites Ctrl+C."); } }
   else if(a==="rmail"){ const to=$("#rMail").value.trim(); if(!to){ toast("Indiquez l'e-mail du client."); $("#rMail").focus(); return; }
     location.href="mailto:"+encodeURIComponent(to)+"?subject="+encodeURIComponent($("#rObj").value)+"&body="+encodeURIComponent($("#rTxt").value); }
@@ -741,7 +745,7 @@ document.addEventListener("click", async e=>{
   else if(a==="stnav"){ if(d.v==="0") B.ref=todayIso(); else actDecale(Number(d.v),B); render(); }
   else if(a==="stpick"){ B.st=d.id; render(); window.scrollTo(0,0); }
   else if(a==="stprint"){ let z=$("#printzone"); if(!z){ z=document.createElement("div"); z.id="printzone"; document.body.appendChild(z); } const k=clientById(B.st);
-    z.innerHTML=`<div class="paper"><h3>Sous-traitance — ${esc(k?k.nom:"tous les sous-traitants")}</h3><div>${esc(actPeriode(B).txt)} · ${esc(S.entreprise?.nom||"")}</div>${$("#stBody").innerHTML}</div>`; window.print(); }
+    z.innerHTML=`<div class="paper"><h3>Sous-traitance — ${esc(k?k.nom:"tous les sous-traitants")}</h3><div>${esc(actPeriode(B).txt)} · ${esc(S.entreprise?.nom||"")}</div>${$("#stBody").innerHTML}</div>`; imprimer(); }
   else if(a==="copen"){ const c=clientById(d.id); if(c) clientForm(c); }
   else if(a==="cdel"){ if(!el.dataset.ok){ el.dataset.ok="1"; el.textContent="Confirmer la suppression"; return; } const {error}=await sb.from("clients").delete().eq("id",F.clientId); if(error){ toast(fErr(error)); return; } closeModal(); toast("Client supprimé"); reload(); }
   else if(a==="carch"){ const c=clientById(F.clientId); const {error}=await sb.from("clients").update({actif:c.actif===false}).eq("id",c.id); if(error){ toast(fErr(error)); return; } closeModal(); toast(c.actif===false?"Client réactivé":"Client archivé"); reload(); }
