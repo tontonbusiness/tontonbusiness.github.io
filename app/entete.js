@@ -1,4 +1,4 @@
-/* Mobilog — barre du haut : nouveautés (cloche), aide « ? » et menu de l'utilisateur — Tonton Business */
+/* PiloteFret — barre du haut : nouveautés (cloche), aide « ? » et menu de l'utilisateur — Tonton Business */
 (function(){
 "use strict";
 const T = window.TP; if(!T) return;
@@ -59,7 +59,7 @@ function panneau(){
     <button type="button" class="it" role="menuitem" data-tb="tonton">💬 Poser une question à Tonton</button>
     <button type="button" class="it" role="menuitem" data-tb="sig">✉️ Contacter le support</button>
     <button type="button" class="it" role="menuitem" data-tb="cloche">🔔 Nouveautés</button>
-    <div class="sm" style="text-align:right">Mobilog — version du ${VERSION}</div></div>`;
+    <div class="sm" style="text-align:right">PiloteFret — version du ${VERSION}</div></div>`;
   if(ouvert==="moi") return `<div class="dd" role="menu" aria-label="Mon compte">
     <div class="tb-moi"><b>${esc(S.session?.user?.email||"")}</b>${esc(S.entreprise?.nom||"")} · ${esc(ROLE[S.mem?.role]||"")}</div>
     <button type="button" class="it" role="menuitem" data-tb="reglages">⚙️ Paramètres</button>

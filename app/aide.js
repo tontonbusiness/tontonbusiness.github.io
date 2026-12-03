@@ -1,4 +1,4 @@
-/* Mobilog — assistant d'aide : bulle « Tonton », guide, réponses et signalement d'un problème */
+/* PiloteFret — assistant d'aide : bulle « Tonton », guide, réponses et signalement d'un problème */
 (function(){
 "use strict";
 const T = window.TP; if(!T) return;
@@ -80,7 +80,7 @@ function build(){
   b.innerHTML='<img src="tonton-aide.png" alt="" width="40" height="52">';
   b.addEventListener("click",()=>basc());
   document.body.appendChild(b);
-  const p=document.createElement("div"); p.id="aidePan"; p.hidden=true; p.setAttribute("role","dialog"); p.setAttribute("aria-label","Assistant d'aide Mobilog");
+  const p=document.createElement("div"); p.id="aidePan"; p.hidden=true; p.setAttribute("role","dialog"); p.setAttribute("aria-label","Assistant d'aide PiloteFret");
   document.body.appendChild(p);
   document.addEventListener("keydown",e=>{ if(e.key==="Escape" && ouvert) basc(false); });
   p.addEventListener("click",clic); p.addEventListener("submit",soumet);
@@ -88,7 +88,7 @@ function build(){
 function basc(v){
   ouvert = (v===undefined) ? !ouvert : v;
   const p=document.getElementById("aidePan"); p.hidden=!ouvert;
-  if(ouvert){ if(!hist.length) hist=[{r:"bot",html:"Bonjour, je suis <b>Tonton</b>, l'assistant de Mobilog. Posez-moi votre question, ou choisissez un sujet dans le guide. Si je ne sais pas répondre, vous pourrez signaler le problème à l'équipe."}]; dessine(); setTimeout(()=>{ const i=p.querySelector("#aideQ,#aideM"); if(i) i.focus(); },50); }
+  if(ouvert){ if(!hist.length) hist=[{r:"bot",html:"Bonjour, je suis <b>Tonton</b>, l'assistant de PiloteFret. Posez-moi votre question, ou choisissez un sujet dans le guide. Si je ne sais pas répondre, vous pourrez signaler le problème à l'équipe."}]; dessine(); setTimeout(()=>{ const i=p.querySelector("#aideQ,#aideM"); if(i) i.focus(); },50); }
   else document.getElementById("aideBtn").focus();
 }
 function dessine(){
@@ -103,12 +103,12 @@ function dessine(){
   } else if(onglet==="guide"){
     corps = G.map((g,i)=>`<details${i===0?"":""}><summary>${g.t}</summary><p>${g.h}</p></details>`).join("");
   } else {
-    corps = `<form data-af="sig" id="aideSig"><p class="note" style="margin:0">Décrivez ce qui ne va pas. Votre message arrive directement à l'équipe Mobilog, avec le nom de votre entreprise et la page où vous étiez.</p>
+    corps = `<form data-af="sig" id="aideSig"><p class="note" style="margin:0">Décrivez ce qui ne va pas. Votre message arrive directement à l'équipe PiloteFret, avec le nom de votre entreprise et la page où vous étiez.</p>
       <label for="aideM">Que s'est-il passé ?</label><textarea id="aideM" rows="5" maxlength="2000" required placeholder="Ex. : en cliquant sur « Tout envoyer », rien ne se passe."></textarea>
       <label for="aideE">Votre e-mail ou téléphone (pour vous répondre)</label><input id="aideE" type="text" maxlength="120" autocomplete="off">
       <button class="bt" type="submit" id="aideSend">Envoyer le signalement</button><p class="note" id="aideSt" role="status" aria-live="polite" style="margin:0"></p></form>`;
   }
-  p.innerHTML = `<div class="ah"><img src="tonton-aide.png" alt=""><b>Tonton, votre assistant<small>Aide Mobilog</small></b><button type="button" data-ao="close" aria-label="Fermer l'aide">×</button></div>
+  p.innerHTML = `<div class="ah"><img src="tonton-aide.png" alt=""><b>Tonton, votre assistant<small>Aide PiloteFret</small></b><button type="button" data-ao="close" aria-label="Fermer l'aide">×</button></div>
    <div class="tabs" role="tablist">${tab("aide","Poser une question")}${tab("guide","Guide")}${tab("sig","Signaler un problème")}</div>
    <div class="ab" id="aideBody">${corps}</div>${pied}`;
   const b=document.getElementById("aideBody"); if(onglet==="aide") b.scrollTop=b.scrollHeight;
@@ -156,7 +156,7 @@ async function soumet(e){
   if(!m){ st.textContent="Merci de décrire le problème."; return; }
   bt.disabled=true; st.textContent="Envoi en cours…";
   const d=new FormData();
-  d.append("Type","Signalement depuis Mobilog");
+  d.append("Type","Signalement depuis PiloteFret");
   d.append("Entreprise", (S.entreprise&&S.entreprise.nom)||"Non renseignée");
   d.append("Page", chaine());
   d.append("Message", m);
@@ -165,7 +165,7 @@ async function soumet(e){
   if(rep){ d.append("_replyto", rep); d.append("E-mail du compte", (S.session && S.session.user && S.session.user.email) || "—"); }
   d.append("Écran", window.innerWidth+"x"+window.innerHeight);
   d.append("_gotcha","");
-  d.append("_subject","Signalement Mobilog - "+((S.entreprise&&S.entreprise.nom)||"entreprise"));
+  d.append("_subject","Signalement PiloteFret - "+((S.entreprise&&S.entreprise.nom)||"entreprise"));
   try{
     const r=await fetch(FORM_URL,{method:"POST",body:d,headers:{"Accept":"application/json"}});
     if(!r.ok) throw new Error(r.status);

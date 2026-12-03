@@ -1,4 +1,4 @@
-/* Mobilog — duplication d'une course sur un ou plusieurs jours — Tonton Business */
+/* PiloteFret — duplication d'une course sur un ou plusieurs jours — Tonton Business */
 (function(){
 "use strict";
 const T = window.TP; if(!T) return;

@@ -1,4 +1,4 @@
-/* Mobilog — entreprise de démonstration : bandeau « Version de démonstration » + bouton de réinitialisation */
+/* PiloteFret — entreprise de démonstration : bandeau « Version de démonstration » + bouton de réinitialisation */
 (function(){
 "use strict";
 const T = window.TP; if(!T) return;

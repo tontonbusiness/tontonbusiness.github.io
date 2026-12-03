@@ -1,4 +1,4 @@
-/* Mobilog — estimation de prix : point A → point B, km routiers aller × 2 (retour à vide) × tarif de la grille — Tonton Business */
+/* PiloteFret — estimation de prix : point A → point B, km routiers aller × 2 (retour à vide) × tarif de la grille — Tonton Business */
 (function(){
 "use strict";
 const T = window.TP; if(!T) return;

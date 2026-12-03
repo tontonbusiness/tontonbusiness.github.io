@@ -1,4 +1,4 @@
-/* Mobilog — BL / CMR et documents d'une course en PDF (un document, toute la course, ou toute une facture) — Tonton Business
+/* PiloteFret — BL / CMR et documents d'une course en PDF (un document, toute la course, ou toute une facture) — Tonton Business
    Tout se fait dans le navigateur : les photos d'origine ne sont ni modifiées ni recadrées. */
 (function(){
 "use strict";
@@ -51,8 +51,8 @@ async function ajouter(L, pdf, police, blob, legende){
   page.drawImage(jpg,{x:(W-w)/2, y:bas+(H-m-bas-h)/2, width:w, height:h});
   page.drawText(txt(legende),{x:m,y:9,size:8,font:police});
 }
-// pied de page Mobilog, petit et gris, en bas à droite de chaque page
-const PIED="Document édité avec Mobilog · tontonbusiness.com/mobilog";
+// pied de page PiloteFret, petit et gris, en bas à droite de chaque page
+const PIED="Document édité avec PiloteFret · tontonbusiness.com/pilotefret";
 async function signer(L, pdf){ const f=await pdf.embedFont(L.StandardFonts.Helvetica), t=txt(PIED), n=7;
   pdf.getPages().forEach(pg=>{ const {width}=pg.getSize(); pg.drawText(t,{x:width-18-f.widthOfTextAtSize(t,n), y:4, size:n, font:f, color:L.rgb(.45,.45,.45)}); }); }
 function enregistrer(octets, nom){
@@ -60,7 +60,7 @@ function enregistrer(octets, nom){
   const a=document.createElement("a"); a.href=url; a.download=propre(nom)+".pdf"; document.body.appendChild(a); a.click(); a.remove();
   setTimeout(()=>URL.revokeObjectURL(url),60000);
 }
-async function nouveau(titre){ const L=await chargerLib(); const pdf=await L.PDFDocument.create(); pdf.setTitle(txt(titre)); pdf.setCreator("Mobilog"); pdf.setProducer("Mobilog"); const police=await pdf.embedFont(L.StandardFonts.Helvetica); const gras=await pdf.embedFont(L.StandardFonts.HelveticaBold); return {L,pdf,police,gras}; }
+async function nouveau(titre){ const L=await chargerLib(); const pdf=await L.PDFDocument.create(); pdf.setTitle(txt(titre)); pdf.setCreator("PiloteFret"); pdf.setProducer("PiloteFret"); const police=await pdf.embedFont(L.StandardFonts.Helvetica); const gras=await pdf.embedFont(L.StandardFonts.HelveticaBold); return {L,pdf,police,gras}; }
 const legendeDoc = (c,d) => [TYPES[d.type]||"Document", c.ref?"Réf. "+c.ref:"", c.donneur, (c.enlVille||c.enl_ville||"?")+" -> "+(c.livVille||c.liv_ville||"?"), jj(c.livDate||c.liv_date||c.enlDate||c.enl_date)].filter(Boolean).join(" · ");
 const docsTries = c => (c.docs||[]).filter(d=>d&&d.path).slice().sort((a,b)=>(ORDRE[a.type]||9)-(ORDRE[b.type]||9));
 

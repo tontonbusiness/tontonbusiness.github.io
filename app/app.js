@@ -1,9 +1,9 @@
-/* Mobilog — application (exploitation + conducteurs) — Tonton Business */
+/* PiloteFret — application (exploitation + conducteurs) — Tonton Business */
 (function(){
 "use strict";
 const CFG = window.TP_CONFIG;
 const MODE = window.TP_MODE==="chauffeur" ? "chauffeur" : "exploitation"; // /chauffeur = application Dream Chauffeur
-const APPNAME = MODE==="chauffeur" ? "Dream Chauffeur" : "Mobilog";
+const APPNAME = MODE==="chauffeur" ? "Dream Chauffeur" : "PiloteFret";
 const CHAUFFEUR_URL = CFG.chauffeurUrl || "https://tontonbusiness.com/chauffeur/";
 // Anti-robot Cloudflare Turnstile : inactif tant que CFG.turnstileSiteKey n'est pas renseigné dans config.js
 // (la clé secrète correspondante se met dans Supabase → Authentication → Attack Protection).
@@ -124,7 +124,7 @@ function toastAct(html,ms){ const t=$("#toast"); t.innerHTML=html; t.hidden=fals
 function errMsg(e){ const m=(e&&(e.message||e.error_description||e.msg))||"";
   if(/code_invalide/.test(m)) return "Ce code n'est pas valable ou a expiré (7 jours). Vérifie-le, ou demande un nouveau code à ton exploitation.";
   if(/captcha/i.test(m)) return "Vérification anti-robot impossible. Rechargez la page et réessayez.";
-  if(/essai_termine/.test(m)) return MODE==="chauffeur" ? "L'accès de ton entreprise à Mobilog est suspendu. Préviens ton exploitation." : "Essai gratuit terminé : vos données restent consultables, mais rien ne peut être créé ni modifié. Contactez contact@tontonbusiness.com.";
+  if(/essai_termine/.test(m)) return MODE==="chauffeur" ? "L'accès de ton entreprise à PiloteFret est suspendu. Préviens ton exploitation." : "Essai gratuit terminé : vos données restent consultables, mais rien ne peut être créé ni modifié. Contactez contact@tontonbusiness.com.";
   if(/code_utilise/.test(m)) return "Ce code a déjà servi. Demande un nouveau code à ton exploitation.";
   if(/deja_exploitant/.test(m)) return "Ce navigateur est connecté avec un compte d'exploitation. Ouvrez Dream Chauffeur sur le téléphone du conducteur.";
   if(/deja_membre/.test(m)) return "Ce compte est déjà rattaché à une entreprise.";
@@ -138,7 +138,7 @@ function errMsg(e){ const m=(e&&(e.message||e.error_description||e.msg))||"";
   if(/rate limit|too many/i.test(m)) return "Trop d'essais d'un coup : réessayez dans quelques minutes.";
   if(/Failed to fetch|NetworkError|network/i.test(m)) return "Pas de connexion internet : réessayez.";
   if(/interdit|row-level security/i.test(m)) return "Action non autorisée pour votre compte.";
-  if(m) console.warn("Mobilog :", m);
+  if(m) console.warn("PiloteFret :", m);
   return "L'action a échoué. Réessayez. Si le problème continue, contactez contact@tontonbusiness.com.";
 }
 
@@ -938,7 +938,7 @@ function vDriver(){
   const day = S.drvDay==="today"?todayIso():addDays(todayIso(),1);
   const sel = staff ? `<label style="display:flex;flex-direction:column;gap:4px;font-size:13px;color:var(--side-muted)">Aperçu pour le conducteur<select id="meSel"><option value="">— Choisir —</option>${activeConds().map(k=>`<option value="${esc(k.id)}" ${S.me===k.id?"selected":""}>${esc(k.nom)}</option>`).join("")}</select></label>` : "";
   const back = staff ? `<p class="muted" style="text-align:center;margin:0"><a href="${MODE==="chauffeur"?esc(CFG.appUrl):"#planning"}">Retour à l'exploitation</a></p>` : `<p class="muted" style="text-align:center;margin:0;font-size:12px"><button type="button" class="linkbtn" data-act="refresh">Actualiser</button></p>`;
-  const logo = MODE==="chauffeur" ? `<img src="icon-192.png" alt="Dream Chauffeur" style="width:38px;border-radius:9px">` : `<img src="../logo-blanc.png" alt="Mobilog" style="width:38px">`;
+  const logo = MODE==="chauffeur" ? `<img src="icon-192.png" alt="Dream Chauffeur" style="width:38px;border-radius:9px">` : `<img src="../logo-blanc.png" alt="PiloteFret" style="width:38px">`;
   const tip = staff ? "" : installTip();
   if(!me) return `<div class="drv"><div class="drv-head"><h1>Vue conducteur</h1>${staff?`<p style="margin:0;color:var(--side-muted)">Choisissez un conducteur pour voir son écran.</p>${sel}`:`<p style="margin:0">Votre fiche conducteur est introuvable. Contactez votre exploitation.</p>`}</div>${back}</div>`;
   const vis=myDay(me.id,day);
@@ -1385,7 +1385,7 @@ document.addEventListener("keydown",e=>{ if(e.key!=="Escape" || !$("#modal").inn
 /* ---------- double authentification (code à 6 chiffres, application d'authentification) ---------- */
 async function mfaNiveau(){ try{ const {data}=await sb.auth.mfa.getAuthenticatorAssuranceLevel(); return data||{}; }catch(e){ return {}; } }
 function vMfa(){ return authShell(`<h1>Code de sécurité</h1>
-    <p style="margin:0">Ouvrez votre application d'authentification (Google Authenticator…) et saisissez le code à 6 chiffres affiché pour Mobilog.</p>
+    <p style="margin:0">Ouvrez votre application d'authentification (Google Authenticator…) et saisissez le code à 6 chiffres affiché pour PiloteFret.</p>
     <form id="mfaForm" style="display:flex;flex-direction:column;gap:10px"><label class="fld">Code à 6 chiffres<input type="text" id="mfaCode" inputmode="numeric" autocomplete="one-time-code" maxlength="7" required autofocus></label>
     ${S.authErr?`<p class="err" style="margin:0">${esc(S.authErr)}</p>`:""}<button class="btn btn-accent" type="submit">Valider</button></form>
     <p class="muted" style="margin:0;font-size:13px">Téléphone perdu ou changé ? Écrivez à contact@tontonbusiness.com depuis l'adresse e-mail de votre compte.</p>
@@ -1400,7 +1400,7 @@ async function ouvrirSecurite(){
       <button type="button" class="btn btn-danger" data-act="mfaOffOk" data-fid="${esc(actif.id)}" id="mfaOffOk" hidden>Confirmer : désactiver la double authentification</button>
       <button type="button" class="btn" data-act="close">Fermer</button></div>`); return; }
   for(const f of ((data&&data.all)||[])) if(f.status!=="verified") await sb.auth.mfa.unenroll({factorId:f.id}); // tentatives non terminées
-  const {data:en,error:e2}=await sb.auth.mfa.enroll({factorType:"totp", friendlyName:"Mobilog "+new Date().toISOString().slice(0,16)});
+  const {data:en,error:e2}=await sb.auth.mfa.enroll({factorType:"totp", friendlyName:"PiloteFret "+new Date().toISOString().slice(0,16)});
   if(e2){ toast(errMsg(e2)); return; }
   S.mfaEnroll=en.id;
   openModal(`<h2>Activer la double authentification</h2>

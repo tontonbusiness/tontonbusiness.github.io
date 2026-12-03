@@ -1,4 +1,4 @@
-/* Mobilog — stockage : entrées / sorties de palettes, stock par client, tarifs, prestations, facturation, simulateur — Tonton Business */
+/* PiloteFret — stockage : entrées / sorties de palettes, stock par client, tarifs, prestations, facturation, simulateur — Tonton Business */
 (function(){
 "use strict";
 const T = window.TP; if(!T) return;
@@ -156,7 +156,7 @@ function vFact(){
     ${calc?(calc.lignes.length?`${calc.alertes.map(a=>`<div class="alert">${esc(a)}</div>`).join("")}<div class="tbl-wrap"><table><thead><tr><th>Désignation</th><th style="text-align:right">Qté</th><th style="text-align:right">Prix HT</th><th style="text-align:right">Total HT</th></tr></thead><tbody>${calc.lignes.map(l=>`<tr><td>${esc(l.designation)}</td><td class="num" style="text-align:right">${qtxt(l.qte)}</td><td class="num" style="text-align:right">${money(l.pu)}</td><td class="num" style="text-align:right">${money(r2(l.qte*l.pu))}</td></tr>`).join("")}</tbody>
       <tfoot><tr><td colspan="3" style="text-align:right"><b>Total HT</b></td><td class="num" style="text-align:right"><b>${money(t.ht)}</b></td></tr><tr><td colspan="3" style="text-align:right">TVA</td><td class="num" style="text-align:right">${money(t.tva)}</td></tr><tr><td colspan="3" style="text-align:right"><b>Total TTC</b></td><td class="num" style="text-align:right"><b>${money(t.ttc)}</b></td></tr></tfoot></table></div>
       <div class="row-btns" style="justify-content:flex-start"><button type="button" class="btn btn-accent" data-k="facturer">Créer la facture (brouillon)</button><span class="muted" style="font-size:13px">Vous vérifiez les lignes, puis vous finalisez comme pour les autres factures.</span></div>`
-      :`<div class="empty">Rien à facturer pour ${esc(moisLib(mois))} : aucune palette en stock, aucun mouvement et aucune prestation ce mois-là.</div>`):`<span class="muted">Choisissez un client et un mois : Mobilog calcule le stockage, les entrées, les sorties et les prestations.</span>`}</div>`;
+      :`<div class="empty">Rien à facturer pour ${esc(moisLib(mois))} : aucune palette en stock, aucun mouvement et aucune prestation ce mois-là.</div>`):`<span class="muted">Choisissez un client et un mois : PiloteFret calcule le stockage, les entrées, les sorties et les prestations.</span>`}</div>`;
 }
 
 /* ---------- simulateur ---------- */
@@ -175,7 +175,7 @@ function simHtml(){ const s=K.sim, c=simCalc();
       :`<tr><td colspan="4" class="muted">Indiquez le nombre de palettes.</td></tr>`}${s.mvt&&c.ent?`<tr><td>${qtxt(c.ent)}</td><td>Entrée + sortie</td><td class="num" style="text-align:right">${money(c.pe+c.ps)}</td><td class="num" style="text-align:right">${money(c.man)}</td></tr>`:""}</tbody>
       <tfoot><tr><td colspan="3" style="text-align:right">TVA (${T.fx.tvaDef()} %)</td><td class="num" style="text-align:right">${money(c.tva)}</td></tr><tr><td colspan="3" style="text-align:right"><b>Total TTC</b></td><td class="num" style="text-align:right"><b>${money(c.ttc)}</b></td></tr></tfoot></table></div>`; }
 function vSim(){ const s=K.sim, cl=clients();
-  return `<div class="pan"><h2>Simulateur de prix de stockage</h2><span class="muted">Donnez les dimensions, le poids et la durée : Mobilog trouve le type de palette et calcule le prix.</span>
+  return `<div class="pan"><h2>Simulateur de prix de stockage</h2><span class="muted">Donnez les dimensions, le poids et la durée : PiloteFret trouve le type de palette et calcule le prix.</span>
     <div id="kSimLignes" style="display:flex;flex-direction:column;gap:8px">${s.lignes.map((p,i)=>`<div class="fgrid" style="align-items:end">
       <label class="fld">Palettes<input class="fin num kSim" type="number" inputmode="numeric" min="1" data-i="${i}" data-f="nb" value="${esc(p.nb)}"></label>
       <label class="fld">Long. (cm)<input class="fin num kSim" type="number" inputmode="decimal" min="0" data-i="${i}" data-f="L" value="${esc(p.L)}"></label>

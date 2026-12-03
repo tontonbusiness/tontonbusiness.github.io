@@ -1,4 +1,4 @@
-/* Mobilog — aide à la saisie des adresses : code postal → commune, début d'adresse → adresses proposées
+/* PiloteFret — aide à la saisie des adresses : code postal → commune, début d'adresse → adresses proposées
    Sources officielles et gratuites : geo.api.gouv.fr (communes) et Géoplateforme IGN (adresses).
    Fonctionne sur la fiche course (enlèvement / livraison) et sur « Estimer un prix » (points A et B). */
 (function(){
