@@ -348,7 +348,7 @@ async function dessinerCarte(el){
     L.tileLayer("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}",{maxZoom:18,attribution:"© IGN – Géoplateforme"}).addTo(map);
     const trace=L.polyline(t.ligne,{color:"#1F3A5F",weight:5,opacity:.85}).addTo(map);
     const pt=(p,coul,txt)=>L.circleMarker(p,{radius:9,color:"#FFFFFF",weight:3,fillColor:coul,fillOpacity:1}).addTo(map).bindTooltip(txt,{permanent:true,direction:"top",offset:[0,-8]});
-    pt(t.a,"#2E7D4F","Enlèvement"+(c.enlVille?" · "+c.enlVille:"")); pt(t.b,"#F28C28","Livraison"+(c.livVille?" · "+c.livVille:""));
+    pt(t.a,"#2E7D4F","Enlèvement"+(c.enlVille?" · "+esc(c.enlVille):"")); pt(t.b,"#F28C28","Livraison"+(c.livVille?" · "+esc(c.livVille):""));
     map.fitBounds(trace.getBounds(),{padding:[36,36]}); setTimeout(()=>map.invalidateSize(),150);
   }catch(e){ ko(); }
 }

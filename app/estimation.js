@@ -102,8 +102,8 @@ async function dessiner(){
   const map=L.map(el,{scrollWheelZoom:false});
   L.tileLayer("https://data.geopf.fr/wmts?SERVICE=WMTS&REQUEST=GetTile&VERSION=1.0.0&LAYER=GEOGRAPHICALGRIDSYSTEMS.PLANIGNV2&STYLE=normal&FORMAT=image/png&TILEMATRIXSET=PM&TILEMATRIX={z}&TILEROW={y}&TILECOL={x}",{maxZoom:18,attribution:"© IGN – Géoplateforme"}).addTo(map);
   const trace=L.polyline(r.ligne,{color:"#1F3A5F",weight:5,opacity:.85}).addTo(map);
-  L.circleMarker(r.a,{radius:8,color:"#fff",weight:2,fillColor:"#2E7D32",fillOpacity:1}).addTo(map).bindTooltip("A · "+(E.a.ville||"enlèvement"),{permanent:true,direction:"top"});
-  L.circleMarker(r.b,{radius:8,color:"#fff",weight:2,fillColor:"#E67E22",fillOpacity:1}).addTo(map).bindTooltip("B · "+(E.b.ville||"livraison"),{permanent:true,direction:"top"});
+  L.circleMarker(r.a,{radius:8,color:"#fff",weight:2,fillColor:"#2E7D32",fillOpacity:1}).addTo(map).bindTooltip("A · "+esc(E.a.ville||"enlèvement"),{permanent:true,direction:"top"});
+  L.circleMarker(r.b,{radius:8,color:"#fff",weight:2,fillColor:"#E67E22",fillOpacity:1}).addTo(map).bindTooltip("B · "+esc(E.b.ville||"livraison"),{permanent:true,direction:"top"});
   map.fitBounds(trace.getBounds(),{padding:[30,30]});
 }
 
