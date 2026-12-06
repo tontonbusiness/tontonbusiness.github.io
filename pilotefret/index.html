@@ -78,6 +78,29 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--mut);font
 .vfin button.btn{cursor:pointer;font:inherit;font-weight:700}
 .vfin .site{color:var(--fg);font-weight:600;text-decoration:none;font-size:15px;opacity:.85}
 @media (max-width:640px){.vfin{gap:8px;padding:10px}.vfin p,.vfin .site,#pfvRevoir{display:none}.vfin h3{font-size:18px}.vfin .btn{min-height:38px;padding:8px 16px;font-size:14px}}
+.hx{position:relative;min-height:calc(100svh - 78px);display:flex;align-items:center;overflow:hidden;background:#061230 url(fond-affiche.jpg) center/cover no-repeat}
+.hx-fond{position:absolute;inset:0;width:100%;height:100%;object-fit:cover;object-position:center}
+.hx-voile{position:absolute;inset:0;background:linear-gradient(90deg,rgba(6,18,48,.88) 0%,rgba(6,18,48,.62) 42%,rgba(6,18,48,.15) 75%,rgba(6,18,48,.05) 100%),linear-gradient(0deg,rgba(6,18,48,.55),transparent 35%)}
+.hx-texte{position:relative;z-index:1;width:100%;padding-block:48px}
+.hx h1{font-size:clamp(40px,6.4vw,84px);font-weight:800;line-height:1.02;max-width:12ch;color:#fff;text-shadow:0 2px 24px rgba(0,0,0,.35)}
+.hx .lead{font-size:clamp(17px,1.6vw,21px);color:#E3E8F4;max-width:44ch;margin:22px 0 30px;text-shadow:0 1px 12px rgba(0,0,0,.4)}
+.hx .cta{display:flex;flex-wrap:wrap;gap:12px}
+.hx-voir{cursor:pointer;font:inherit;font-weight:700;gap:10px;background:rgba(6,18,48,.45)!important;backdrop-filter:blur(4px)}
+.hx-voir .tri{display:inline-block;border-left:13px solid currentColor;border-top:8px solid transparent;border-bottom:8px solid transparent;margin-right:2px}
+.pfv-dlg{border:0;padding:0;background:transparent;max-width:none;max-height:none;width:100vw;height:100vh;margin:0}
+.pfv-dlg::backdrop{background:rgba(3,9,26,.92)}
+.pfv-dlg[open]{display:flex;align-items:center;justify-content:center}
+.pfv-cadre{position:relative;width:min(94vw,calc((100vh - 90px) * 16 / 9))}
+.pfv-cadre .vbox{max-width:none}
+.pfv-fermer{position:absolute;top:-46px;right:0;width:40px;height:40px;border-radius:50%;border:1.5px solid var(--g2);background:transparent;color:var(--g1);font-size:26px;line-height:1;cursor:pointer}
+.pfv-fermer:focus-visible{outline:3px solid var(--g1);outline-offset:2px}
+@media (max-width:640px){
+  .hx{min-height:calc(100svh - 60px);align-items:flex-end}.hx-texte{padding-block:28px 34px}
+  .hx-voile{background:linear-gradient(0deg,rgba(6,18,48,.94) 0%,rgba(6,18,48,.7) 45%,rgba(6,18,48,.2) 100%)}
+  .hx .cta .btn{flex:1 1 100%}
+  .top{flex-wrap:nowrap;padding-block:10px}.brand b{font-size:24px}.brand small{font-size:12px}
+  header .cta{flex-wrap:nowrap}header .cta .btn{min-height:38px;padding:8px 14px;font-size:14px}header .cta .btn:not(.ghost){display:none}
+}
 </style>
 </head>
 <body>
@@ -87,37 +110,57 @@ footer{padding-block:32px;border-top:1px solid var(--line);color:var(--mut);font
 </div></header>
 
 <main>
-<div class="hero"><div class="wrap hgrid">
-  <div>
-    <h1>Le logiciel de <span class="gold">gestion du transport</span> de marchandises</h1>
-    <p class="lead">Planifiez vos tournées, suivez vos courses, facturez vos clients et gardez un œil sur votre rentabilité. Depuis un navigateur, sur ordinateur comme sur téléphone.</p>
-    <div class="cta"><a class="btn" href="#demo">Demander une démo</a><a class="btn ghost" href="#video">Voir la vidéo</a><a class="btn ghost" href="https://app.pilotefret.fr/">Se connecter</a></div>
+<section class="hx" aria-labelledby="hx-titre">
+  <video class="hx-fond" id="hxFond" muted loop playsinline preload="none" poster="fond-affiche.jpg" aria-hidden="true" tabindex="-1"
+         data-ordinateur="fond-ordinateur.mp4?v=1" data-mobile="fond-mobile.mp4?v=1" data-affiche-mobile="fond-affiche-mobile.jpg"></video>
+  <div class="hx-voile"></div>
+  <div class="wrap hx-texte">
+    <h1 id="hx-titre">Voir <span class="gold">PiloteFret</span><br>en action</h1>
+    <p class="lead">De la commande PDF à la facture, voyez comment PiloteFret vous aide à organiser vos tournées et à suivre vos livraisons.</p>
+    <div class="cta"><a class="btn" href="#demo">Demander une démo</a><button type="button" class="btn ghost hx-voir" id="pfvOuvrir"><span class="tri" aria-hidden="true"></span>Voir la vidéo · 1 min 30</button></div>
   </div>
-  <div class="shot"><img src="zoom-planning.png" alt="Planning des tournées par conducteur dans PiloteFret" width="2200" height="1280"></div>
-</div></div>
+</section>
 
-<section class="vid" id="video"><div class="wrap">
-  <h2>Du quai à la facture, <span class="gold">en 1 min 30</span></h2>
-  <p class="sub">Commande importée, planning proposé automatiquement, mission sur le téléphone du chauffeur, livraison signée, facture : le parcours complet dans PiloteFret.</p>
-  <div class="vbox">
-    <video id="pfv" controls playsinline preload="none" poster="video-affiche.jpg?v=2" aria-label="Vidéo de présentation de PiloteFret : du quai à la facture">
-      <source src="video-du-quai-a-la-facture.mp4?v=2" type="video/mp4">
-      Votre navigateur ne lit pas la vidéo. <a href="video-du-quai-a-la-facture.mp4">Téléchargez-la</a>.
-    </video>
-    <div class="vfin" id="pfvFin" role="dialog" aria-label="Après la vidéo">
-      <h3>Envie de le voir <span class="gold">sur vos tournées ?</span></h3>
-      <p>Nous vous montrons PiloteFret sur un exemple proche de votre activité.</p>
-      <div class="cta"><a class="btn" href="#demo" id="pfvDemo">Demander une démo</a><a class="btn ghost" href="https://app.pilotefret.fr/">Se connecter</a><button type="button" class="btn ghost" id="pfvRevoir">Revoir la vidéo</button></div>
-      <a class="site" href="https://pilotefret.fr/">pilotefret.fr</a>
+<dialog class="pfv-dlg" id="pfvDlg" aria-label="Vidéo « Du quai à la facture » : présentation de PiloteFret">
+  <div class="pfv-cadre">
+    <button type="button" class="pfv-fermer" id="pfvFermer" aria-label="Fermer la vidéo">×</button>
+    <div class="vbox">
+      <video id="pfv" controls playsinline preload="none" poster="video-affiche.jpg?v=3">
+        <source src="video-du-quai-a-la-facture.mp4?v=3" type="video/mp4">
+      </video>
+      <div class="vfin" id="pfvFin" role="dialog" aria-label="Après la vidéo">
+        <h3>Envie de le voir <span class="gold">sur vos tournées ?</span></h3>
+        <p>Nous vous montrons PiloteFret sur un exemple proche de votre activité.</p>
+        <div class="cta"><a class="btn" href="#demo" id="pfvDemo">Demander une démo</a><button type="button" class="btn ghost" id="pfvRevoir">Revoir la vidéo</button></div>
+        <a class="site" href="https://pilotefret.fr/">pilotefret.fr</a>
+      </div>
     </div>
   </div>
-</div></section>
+</dialog>
 <script>
-(function(){var v=document.getElementById("pfv"),f=document.getElementById("pfvFin");if(!v||!f)return;
-v.addEventListener("ended",function(){f.classList.add("on");var b=document.getElementById("pfvDemo");if(b)b.focus({preventScroll:true});});
-v.addEventListener("play",function(){f.classList.remove("on");});
-document.getElementById("pfvRevoir").addEventListener("click",function(){f.classList.remove("on");v.currentTime=0;v.play();});
-document.getElementById("pfvDemo").addEventListener("click",function(){f.classList.remove("on");});})();
+(function(){
+  /* fond vidéo en boucle, sans son, comme un hero : fichier léger sur mobile, image seule si animations réduites */
+  var f=document.getElementById("hxFond"); if(f){
+    var mob=matchMedia("(max-width: 768px)").matches, calme=matchMedia("(prefers-reduced-motion: reduce)").matches;
+    if(mob) f.poster=f.dataset.afficheMobile;
+    if(!calme){ f.src=mob?f.dataset.mobile:f.dataset.ordinateur; f.preload="auto"; var p=f.play(); if(p&&p.catch)p.catch(function(){}); }
+  }
+  /* la vidéo de présentation s'ouvre en grand, avec le son, et passe en plein écran au clic */
+  var d=document.getElementById("pfvDlg"),v=document.getElementById("pfv"),fin=document.getElementById("pfvFin"),o=document.getElementById("pfvOuvrir");
+  if(!d||!v||!o) return;
+  function pleinEcran(){ try{ if(v.requestFullscreen) return v.requestFullscreen().catch(function(){}); if(v.webkitEnterFullscreen) v.webkitEnterFullscreen(); }catch(e){} }
+  function sortirPleinEcran(){ try{ if(document.fullscreenElement&&document.exitFullscreen) document.exitFullscreen(); }catch(e){} }
+  o.addEventListener("click",function(){ fin.classList.remove("on"); if(d.showModal) d.showModal(); else d.setAttribute("open",""); if(f) f.pause();
+    v.currentTime=0; var p=v.play(); if(p&&p.catch)p.catch(function(){}); pleinEcran(); });
+  function fermer(){ v.pause(); sortirPleinEcran(); if(d.close) d.close(); else d.removeAttribute("open"); if(f&&f.src) f.play().catch(function(){}); o.focus(); }
+  document.getElementById("pfvFermer").addEventListener("click",fermer);
+  d.addEventListener("close",function(){ v.pause(); if(f&&f.src) f.play().catch(function(){}); });
+  d.addEventListener("click",function(e){ if(e.target===d) fermer(); });
+  v.addEventListener("ended",function(){ sortirPleinEcran(); fin.classList.add("on"); var x=document.getElementById("pfvDemo"); if(x) x.focus({preventScroll:true}); });
+  v.addEventListener("play",function(){ fin.classList.remove("on"); });
+  document.getElementById("pfvRevoir").addEventListener("click",function(){ fin.classList.remove("on"); v.currentTime=0; v.play(); });
+  document.getElementById("pfvDemo").addEventListener("click",function(){ fermer(); });
+})();
 </script>
 
 <section id="fonctions"><div class="wrap">
